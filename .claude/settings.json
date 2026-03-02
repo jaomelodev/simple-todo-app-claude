@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git add *)",
+      "Bash(git commit -m *)",
+      "Edit(src/**)",
+      "Edit(tests/**)",
+      "Read(**)"
+    ],
+    "deny": [
+      "Bash(*--force*)",
+      "Bash(sudo *)",
+      "Bash(curl * | bash)",
+      "Edit(.env)",
+      "Edit(*.pem)",
+      "Edit(**/secrets/**)",
+      "Read(.env)",
+      "Write(.env)",
+      "Bash(npm publish *)",
+      "Bash(git push --force*)"
+    ]
+  }
+}
