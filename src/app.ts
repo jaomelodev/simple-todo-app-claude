@@ -1,5 +1,6 @@
 import express, { Request, Response } from "express";
 import { create_todo_router } from "./modules/todos/routes/todo_routes";
+import { error_handler } from "./shared/middlewares/error_handler";
 
 const app = express();
 
@@ -10,5 +11,7 @@ app.get("/", (_req: Request, res: Response) => {
 });
 
 app.use("/api/todos", create_todo_router());
+
+app.use(error_handler);
 
 export default app;

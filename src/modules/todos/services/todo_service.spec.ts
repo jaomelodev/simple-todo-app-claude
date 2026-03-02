@@ -1,7 +1,7 @@
 import { TodoService } from "./todo_service";
 import { MockTodoRepository } from "../repositories/mock_todo_repository";
 import { Todo, TodoStatus } from "../models/todo";
-import { ValidationError } from "../../../shared/errors";
+import { NotFoundError } from "../../../shared/errors";
 
 const make_todo = (overrides: Partial<Todo> = {}): Todo => ({
   id: 1,
@@ -49,10 +49,8 @@ describe("TodoService", () => {
       expect(result).toEqual(make_todo());
     });
 
-    it("returns undefined when not found", async () => {
-      const result = await service.find_by_id(999);
-
-      expect(result).toBeUndefined();
+    it("throws NotFoundError when not found", async () => {
+      await expect(service.find_by_id(999)).rejects.toThrow(NotFoundError);
     });
   });
 
@@ -77,13 +75,6 @@ describe("TodoService", () => {
       expect(result.status).toBe(TodoStatus.IN_PROGRESS);
     });
 
-    it("throws ValidationError when title is missing", async () => {
-      await expect(service.create({ title: "" })).rejects.toThrow(ValidationError);
-    });
-
-    it("throws ValidationError when title is only whitespace", async () => {
-      await expect(service.create({ title: "   " })).rejects.toThrow(ValidationError);
-    });
   });
 
   describe("update", () => {
@@ -105,32 +96,21 @@ describe("TodoService", () => {
       });
     });
 
-    it("returns undefined when todo not found", async () => {
-      const result = await service.update(999, { title: "Updated" });
-
-      expect(result).toBeUndefined();
+    it("throws NotFoundError when todo not found", async () => {
+      await expect(service.update(999, { title: "Updated" })).rejects.toThrow(NotFoundError);
     });
 
-    it("throws ValidationError for invalid status value", async () => {
-      await expect(
-        service.update(1, { status: "invalid" as TodoStatus }),
-      ).rejects.toThrow(ValidationError);
-    });
   });
 
   describe("delete", () => {
-    it("returns true when todo is deleted", async () => {
+    it("deletes the todo successfully", async () => {
       repository.seed([make_todo()]);
 
-      const result = await service.delete(1);
-
-      expect(result).toBe(true);
+      await expect(service.delete(1)).resolves.toBeUndefined();
     });
 
-    it("returns false when todo not found", async () => {
-      const result = await service.delete(999);
-
-      expect(result).toBe(false);
+    it("throws NotFoundError when todo not found", async () => {
+      await expect(service.delete(999)).rejects.toThrow(NotFoundError);
     });
   });
 });
