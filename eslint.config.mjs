@@ -8,7 +8,7 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ["eslint.config.mjs"],
+          allowDefaultProject: ["eslint.config.mjs", "knexfile.ts"],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -18,6 +18,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ["dist/", "node_modules/", "coverage/", "jest.config.ts"],
+    ignores: ["dist/", "node_modules/", "coverage/", "jest.config.ts", "knexfile.ts"],
   }
 );

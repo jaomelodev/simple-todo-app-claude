@@ -8,17 +8,26 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "test": "jest --verbose",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:migrate:make": "ts-node node_modules/.bin/knex migrate:make --knexfile knexfile.ts -x ts",
+    "db:migrate:latest": "ts-node node_modules/.bin/knex migrate:latest --knexfile knexfile.ts",
+    "db:migrate:rollback": "ts-node node_modules/.bin/knex migrate:rollback --knexfile knexfile.ts",
+    "db:seed:make": "ts-node node_modules/.bin/knex seed:make --knexfile knexfile.ts -x ts",
+    "db:seed:run": "ts-node node_modules/.bin/knex seed:run --knexfile knexfile.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "knex": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.3.3",

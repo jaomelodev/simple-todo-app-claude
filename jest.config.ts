@@ -5,6 +5,7 @@ const config: Config = {
   testEnvironment: "node",
   roots: ["<rootDir>/src"],
   testMatch: ["**/*.test.ts"],
+  setupFiles: ["<rootDir>/src/shared/config/test_setup.ts"],
   coverageDirectory: "coverage",
   collectCoverageFrom: [
     "src/**/*.ts",
