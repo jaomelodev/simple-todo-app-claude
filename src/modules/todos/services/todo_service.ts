@@ -1,4 +1,4 @@
-import { TodoRepository } from "../repositories/todo_repository";
+import type { TodoRepository } from "../repositories/todo_repository";
 import { Todo, CreateTodoDto, UpdateTodoDto } from "../models/todo";
 
 export class TodoService {

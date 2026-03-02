@@ -1,8 +1,15 @@
+export enum TodoStatus {
+  PENDING = "pending",
+  IN_PROGRESS = "in_progress",
+  DONE = "done",
+}
+
 export interface Todo {
   id: number;
   title: string;
   description: string | null;
   completed: boolean;
+  status: TodoStatus;
   created_at: string;
   updated_at: string;
 }
@@ -10,10 +17,12 @@ export interface Todo {
 export interface CreateTodoDto {
   title: string;
   description?: string;
+  status?: TodoStatus;
 }
 
 export interface UpdateTodoDto {
   title?: string;
   description?: string | null;
   completed?: boolean;
+  status?: TodoStatus;
 }
