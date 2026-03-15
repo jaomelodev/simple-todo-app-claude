@@ -22,6 +22,7 @@ export class MockTodoRepository implements TodoRepository {
       description: dto.description ?? null,
       completed: false,
       status: dto.status ?? TodoStatus.PENDING,
+      user_id: dto.user_id ?? null,
       created_at: now,
       updated_at: now,
     };

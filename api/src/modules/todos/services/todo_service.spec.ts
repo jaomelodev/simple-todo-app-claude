@@ -9,6 +9,7 @@ const make_todo = (overrides: Partial<Todo> = {}): Todo => ({
   description: null,
   completed: false,
   status: TodoStatus.PENDING,
+  user_id: null,
   created_at: "2026-03-02T00:00:00.000Z",
   updated_at: "2026-03-02T00:00:00.000Z",
   ...overrides,

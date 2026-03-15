@@ -10,6 +10,7 @@ export interface Todo {
   description: string | null;
   completed: boolean;
   status: TodoStatus;
+  user_id: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -18,6 +19,7 @@ export interface CreateTodoDto {
   title: string;
   description?: string;
   status?: TodoStatus;
+  user_id?: number;
 }
 
 export interface UpdateTodoDto {

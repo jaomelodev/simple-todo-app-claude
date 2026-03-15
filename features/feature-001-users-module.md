@@ -93,18 +93,20 @@ api/src/shared/db/migrations/
 
 ## Implementation Chunks
 
-### Chunk 1: Install Dependencies
+### Chunk 1: Install Dependencies ✅ Implemented & Reviewed
 **Type:** Backend
 **Estimated effort:** Small
 **Dependencies:** None
+**Status:** Approved
 
 - Install `bcrypt`, `@types/bcrypt`, `jsonwebtoken`, `@types/jsonwebtoken`
 - Add `jwt_secret` field to `AppConfig` in `api/src/shared/config/index.ts`
 - Add `JWT_SECRET` to `.env.local` with a dev default
 
-### Chunk 2: Create Users Migration
+### Chunk 2: Create Users Migration ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** None
+**Status:** Approved
 
 - Create `api/src/shared/db/migrations/20260303000000_create_users.ts`
 - Table: `users`
@@ -118,9 +120,10 @@ api/src/shared/db/migrations/
   - `updated_at` timestamp default now
 - `down()` drops the `users` table
 
-### Chunk 3: User Model & DTOs
+### Chunk 3: User Model & DTOs ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** None
+**Status:** Approved
 
 - Create `api/src/modules/users/models/user.ts`
 - Define `User` interface (all fields)
@@ -129,9 +132,10 @@ api/src/shared/db/migrations/
 - Define `UpdateUserDto` (all fields optional; password optional for profile updates)
 - Helper function `to_user_response(user: User): UserResponse` that strips the password
 
-### Chunk 4: User Repository (Interface + Knex + Mock)
+### Chunk 4: User Repository (Interface + Knex + Mock) ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 2 (migration), Chunk 3 (model)
+**Status:** Approved
 
 - Create `api/src/modules/users/repositories/user_repository.ts` — interface with:
   - `find_all(): Promise<User[]>`
@@ -144,9 +148,10 @@ api/src/shared/db/migrations/
   - Follow same patterns as `KnexTodoRepository` (TABLE constant, cast helpers)
 - Create `api/src/modules/users/repositories/mock_user_repository.ts` — in-memory mock with `seed()`
 
-### Chunk 5: User Service + Tests
+### Chunk 5: User Service + Tests ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 3 (model), Chunk 4 (repository)
+**Status:** Approved
 
 - Create `api/src/modules/users/services/user_service.ts`
   - `find_all()` — returns `UserResponse[]` (strips passwords)
@@ -160,9 +165,10 @@ api/src/shared/db/migrations/
   - Verify password is never in response
   - Verify NotFoundError thrown for missing users
 
-### Chunk 6: User Controller + Integration Tests
+### Chunk 6: User Controller + Integration Tests ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 5 (service)
+**Status:** Approved
 
 - Create `api/src/modules/users/controllers/user_controller.ts`
   - Zod schemas: `create_user_schema`, `update_user_schema`
@@ -178,9 +184,10 @@ api/src/shared/db/migrations/
   - Verify email uniqueness (409 or validation error on duplicate)
   - Verify validation errors for invalid input
 
-### Chunk 7: Auth Service + Tests
+### Chunk 7: Auth Service + Tests ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 4 (user repository), Chunk 5 (user service)
+**Status:** Approved
 
 - Create `api/src/modules/auth/services/auth_service.ts`
   - Constructor takes `UserRepository` and `jwt_secret`
@@ -194,9 +201,10 @@ api/src/shared/db/migrations/
   - Test login with wrong password
   - Test login with non-existent email
 
-### Chunk 8: Auth Controller + Integration Tests
+### Chunk 8: Auth Controller + Integration Tests ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 7 (auth service)
+**Status:** Approved
 
 - Create `api/src/modules/auth/controllers/auth_controller.ts`
   - Zod schemas: `register_schema`, `login_schema`
@@ -211,9 +219,10 @@ api/src/shared/db/migrations/
   - Test duplicate email
   - Test wrong credentials
 
-### Chunk 9: Add user_id to Todos Migration
+### Chunk 9: Add user_id to Todos Migration ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** Chunk 2 (users table must exist)
+**Status:** Approved
 
 - Create `api/src/shared/db/migrations/20260303100000_add_user_id_to_todos.ts`
   - `up()`: Add `user_id` integer column, nullable (backward compatible), foreign key to `users.id`
@@ -222,9 +231,10 @@ api/src/shared/db/migrations/
 - Update `CreateTodoDto` to include optional `user_id?: number`
 - No changes needed to existing todo CRUD (user_id is nullable)
 
-### Chunk 10: Update Documentation
+### Chunk 10: Update Documentation ✅ Implemented & Reviewed
 **Type:** Backend
 **Dependencies:** All previous chunks
+**Status:** Approved
 
 - Update `api/README.md` with new endpoints (Users CRUD + Auth)
 - Add curl examples for register, login, and user CRUD

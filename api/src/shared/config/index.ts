@@ -9,6 +9,7 @@ interface AppConfig {
   node_env: NodeEnv;
   port: number;
   db_path: string;
+  jwt_secret: string;
 }
 
 function get_db_path(env: NodeEnv): string {
@@ -35,6 +36,7 @@ const config: AppConfig = {
   node_env,
   port: parseInt(process.env["PORT"] || "3000", 10),
   db_path: get_db_path(node_env),
+  jwt_secret: process.env["JWT_SECRET"] || "dev-jwt-secret-change-in-production",
 };
 
 export default config;

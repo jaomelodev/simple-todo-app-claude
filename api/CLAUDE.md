@@ -18,7 +18,7 @@
 - Follow SOLID principles.
 - Data flow: Controller -> Service -> Repository -> Database.
 - TDD approach: write tests first for every new feature and bug fix.
-- Use custom error classes for error handling (e.g., NotFoundError, ValidationError).
+- Use custom error classes for error handling (e.g., NotFoundError, ValidationError, ConflictError).
 
 ## Project Structure
 

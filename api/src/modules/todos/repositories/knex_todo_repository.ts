@@ -28,6 +28,7 @@ export class KnexTodoRepository implements TodoRepository {
         description: dto.description ?? null,
         completed: false,
         status: dto.status ?? TodoStatus.PENDING,
+        user_id: dto.user_id ?? null,
       })
       .returning("*");
     return cast_boolean(row);
